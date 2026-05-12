@@ -1,0 +1,27 @@
+[Unit]
+Description=ActivityPub WebFinger Proxy (finger protocol, RFC 1288)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fingerd
+Group=fingerd
+ExecStart=/usr/bin/python3 /opt/fingerd/fingerd.py
+Restart=on-failure
+RestartSec=5
+
+# Allow binding to port 79 without running as root
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/fingerd
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target
