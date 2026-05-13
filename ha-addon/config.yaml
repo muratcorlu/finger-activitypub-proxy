@@ -1,6 +1,6 @@
 name: "Finger ActivityPub Proxy"
 description: "Query any Fediverse/ActivityPub account via the classic Finger protocol (port 79)."
-version: "1.0.0"
+version: "1.0.2"
 slug: "finger-activitypub-proxy"
 url: "https://github.com/muratcorlu/finger-activitypub-proxy"
 
