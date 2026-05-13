@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 import aiohttp
 
 # ── Config ─────────────────────────────────────────────────────────────────────
-HOST              = os.environ.get("FINGERD_HOST", "0.0.0.0")
+HOST              = os.environ.get("FINGERD_HOST", "")  # empty = all interfaces (IPv4 + IPv6)
 PORT              = int(os.environ.get("FINGERD_PORT", "79"))
 PROXY_HOSTNAME    = os.environ.get("FINGERD_PROXY_HOSTNAME", "finger.fedi.pub")
 REQUEST_TIMEOUT   = aiohttp.ClientTimeout(total=int(os.environ.get("FINGERD_REQUEST_TIMEOUT", "10")))
@@ -409,7 +409,9 @@ async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter):
 
 # ── Main ───────────────────────────────────────────────────────────────────────
 async def main():
-    server = await asyncio.start_server(handle, HOST, PORT)
+    # None binds to all interfaces (IPv4 + IPv6); explicit HOST overrides
+    host = HOST if HOST else None
+    server = await asyncio.start_server(handle, host, PORT)
     addrs = ", ".join(str(s.getsockname()) for s in server.sockets)
     log.info("fingerd listening on %s", addrs)
     async with server:
