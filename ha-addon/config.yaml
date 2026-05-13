@@ -1,0 +1,37 @@
+name: "Finger ActivityPub Proxy"
+description: "Query any Fediverse/ActivityPub account via the classic Finger protocol (port 79)."
+version: "1.0.0"
+slug: "finger-activitypub-proxy"
+url: "https://github.com/muratcorlu/finger-activitypub-proxy"
+
+init: false
+startup: application
+boot: auto
+
+arch:
+  - amd64
+  - aarch64
+  - armv7
+  - armhf
+  - i386
+
+ports:
+  79/tcp: 79
+ports_description:
+  79/tcp: "Finger protocol (RFC 1288)"
+
+options:
+  proxy_hostname: "finger.example.com"
+  request_timeout: 10
+  rate_limit_window: 60
+  rate_limit_max: 20
+  max_posts: 5
+  line_width: 72
+
+schema:
+  proxy_hostname: str
+  request_timeout: int
+  rate_limit_window: int
+  rate_limit_max: int
+  max_posts: int
+  line_width: int

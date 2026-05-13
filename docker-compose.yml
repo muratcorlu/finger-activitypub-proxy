@@ -1,0 +1,15 @@
+services:
+  fingerd:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "79:79"
+    environment:
+      FINGERD_PROXY_HOSTNAME: localhost
+      # FINGERD_HOST: 0.0.0.0
+      # FINGERD_PORT: 79
+      # FINGERD_REQUEST_TIMEOUT: 10
+      # FINGERD_RATE_LIMIT_WINDOW: 60
+      # FINGERD_RATE_LIMIT_MAX: 20
+      # FINGERD_MAX_POSTS: 5
+      # FINGERD_LINE_WIDTH: 72
