@@ -113,44 +113,44 @@ environment:
 
 See the [Configuration](#configuration) section for all available variables.
 
-## Home Assistant Add-on
+## Home Assistant App
 
-The `ha-addon/` directory contains everything needed to run fingerd as a [Home Assistant Add-on](https://developers.home-assistant.io/docs/add-ons/).
+The `ha-addon/` directory contains everything needed to run fingerd as a [Home Assistant App](https://developers.home-assistant.io/docs/add-ons/).
 
-> **Note:** This requires a **Home Assistant OS** or **Supervised** installation. Add-ons are not available on Home Assistant Container or Core.
+> **Note:** This requires a **Home Assistant OS** or **Supervised** installation. Apps are not available on Home Assistant Container or Core.
 
 ### Installing via GitHub (recommended)
 
 This is the easiest method — no files to copy manually.
 
-1. In the HA UI go to **Settings → Add-ons → Add-on Store**
+1. In the HA UI go to **Settings → Apps → App Store**
 2. Click the menu (⋮) in the top-right and choose **Repositories**
 3. Paste your GitHub repo URL and click **Add**:
    ```
    https://github.com/muratcorlu/finger-activitypub-proxy
    ```
 4. Close the dialog and click **Check for updates** — **Finger ActivityPub Proxy** will appear in the store
-5. Click the add-on → **Install**
+5. Click the app → **Install**
 6. Go to the **Configuration** tab, set `proxy_hostname` to your domain, adjust any other options, then click **Save**
 7. Go to the **Info** tab and click **Start**
 
-The `repository.yaml` at the repo root is what HA uses to recognise this as an add-on repository. The `ha-addon/config.yaml` is what HA reads for add-on metadata and options.
+The `repository.yaml` at the repo root is what HA uses to recognise this as an app repository. The `ha-addon/config.yaml` is what HA reads for app metadata and options.
 
-### Installing as a local add-on
+### Installing as a local app
 
 If you want to test changes locally without pushing to GitHub:
 
-1. Copy the `ha-addon/` directory into your HA add-ons folder:
+1. Copy the `ha-addon/` directory into your HA apps folder:
    ```bash
    # On the machine running Home Assistant
    cp -r ha-addon /addons/finger-activitypub-proxy
    ```
-2. In the HA UI go to **Settings → Add-ons → Add-on Store**, click the menu (⋮) and choose **Check for updates** — the add-on will appear under **Local add-ons**.
+2. In the HA UI go to **Settings → Apps → App Store**, click the menu (⋮) and choose **Check for updates** — the app will appear under **Local apps**.
 3. Install and configure as above.
 
-Port 79 is mapped to the host automatically by the add-on config. Point a DNS A record directly at your Home Assistant machine's public IP (no CDN — see [Why this doesn't work behind a CDN](#why-this-doesnt-work-behind-a-cdn)).
+Port 79 is mapped to the host automatically by the app config. Point a DNS A record directly at your Home Assistant machine's public IP (no CDN — see [Why this doesn't work behind a CDN](#why-this-doesnt-work-behind-a-cdn)).
 
-Check logs under **Add-ons → Finger ActivityPub Proxy → Log**.
+Check logs under **Apps → Finger ActivityPub Proxy → Log**.
 
 ## Installation
 
