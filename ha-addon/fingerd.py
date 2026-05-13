@@ -10,6 +10,7 @@ Listens on TCP port 79. Accepts queries like:
 import asyncio
 import json
 import logging
+import os
 import re
 import sys
 import textwrap
@@ -19,15 +20,15 @@ from datetime import datetime, timezone
 import aiohttp
 
 # ── Config ─────────────────────────────────────────────────────────────────────
-HOST = "0.0.0.0"
-PORT = 79
-PROXY_HOSTNAME = "finger.fedi.pub"   # shown in help text
-REQUEST_TIMEOUT = aiohttp.ClientTimeout(total=10)
-RATE_LIMIT_WINDOW = 60   # seconds
-RATE_LIMIT_MAX = 20      # requests per IP per window
-MAX_QUERY_BYTES = 256
-LINE_WIDTH = 72
-MAX_POSTS = 5            # number of recent posts to show
+HOST              = os.environ.get("FINGERD_HOST", "0.0.0.0")
+PORT              = int(os.environ.get("FINGERD_PORT", "79"))
+PROXY_HOSTNAME    = os.environ.get("FINGERD_PROXY_HOSTNAME", "finger.fedi.pub")
+REQUEST_TIMEOUT   = aiohttp.ClientTimeout(total=int(os.environ.get("FINGERD_REQUEST_TIMEOUT", "10")))
+RATE_LIMIT_WINDOW = int(os.environ.get("FINGERD_RATE_LIMIT_WINDOW", "60"))
+RATE_LIMIT_MAX    = int(os.environ.get("FINGERD_RATE_LIMIT_MAX", "20"))
+MAX_QUERY_BYTES   = 256
+LINE_WIDTH        = int(os.environ.get("FINGERD_LINE_WIDTH", "72"))
+MAX_POSTS         = int(os.environ.get("FINGERD_MAX_POSTS", "5"))
 
 logging.basicConfig(
     level=logging.INFO,
